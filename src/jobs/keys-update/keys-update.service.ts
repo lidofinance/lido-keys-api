@@ -7,6 +7,7 @@ import { SchedulerRegistry } from '@nestjs/schedule';
 import { StakingRouterService } from 'staking-router-modules/staking-router.service';
 import { StakingRouterFetchService } from 'staking-router-modules/contracts';
 import { ElMetaStorageService } from 'storage/el-meta.storage';
+import { ElMetaEntity } from 'storage/el-meta.entity';
 import { EntityManager } from '@mikro-orm/knex';
 import { ExecutionProviderService } from 'common/execution-provider';
 import { SRModuleStorageService } from 'storage/sr-module.storage';
@@ -15,6 +16,10 @@ import { PrometheusService } from 'common/prometheus';
 import { SrModuleEntity } from 'storage/sr-module.entity';
 import { StakingModule } from 'staking-router-modules/interfaces/staking-module.interface';
 import { StakingModuleUpdaterService } from './staking-module-updater.service';
+
+// the log formatter reads every own property, enumerable or not, and a MikroORM entity carries the ORM
+// metadata graph on non-enumerable ones. A shallow copy keeps the fields and drops the rest.
+const plainMeta = (meta: ElMetaEntity | null) => (meta ? { ...meta } : meta);
 
 class KeyOutdatedError extends Error {
   lastBlock: number;
@@ -136,16 +141,19 @@ export class KeysUpdateService {
     // read from database last execution layer data
     const prevElMeta = await this.elMetaStorage.get();
 
-    this.logger.log('Fetched current execution meta and meta from database', { currElMeta, prevElMeta });
+    this.logger.log('Fetched current execution meta and meta from database', {
+      currElMeta,
+      prevElMeta: plainMeta(prevElMeta),
+    });
 
     // handle the situation when the node has fallen behind the service state
     if (prevElMeta && prevElMeta?.blockNumber > currElMeta.number) {
-      this.logger.warn('Previous data is newer than current data', prevElMeta);
+      this.logger.warn('Previous data is newer than current data', plainMeta(prevElMeta));
       return;
     }
 
     if (prevElMeta?.blockHash && prevElMeta.blockHash === currElMeta.hash) {
-      this.logger.log('Same blockHash, updating is not required', { prevElMeta, currElMeta });
+      this.logger.log('Same blockHash, updating is not required', { prevElMeta: plainMeta(prevElMeta), currElMeta });
       return;
     }
 
@@ -189,7 +197,10 @@ export class KeysUpdateService {
 
         const metaNow = await this.elMetaStorage.get();
         if (metaNow && metaNow.blockNumber > currElMeta.number) {
-          this.logger.warn('Another instance stored a newer block, skipping this cycle', { metaNow, currElMeta });
+          this.logger.warn('Another instance stored a newer block, skipping this cycle', {
+            metaNow: plainMeta(metaNow),
+            currElMeta,
+          });
           return false;
         }
         if (metaNow && metaNow.blockHash === currElMeta.hash) {
