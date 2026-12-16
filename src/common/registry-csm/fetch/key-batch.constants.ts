@@ -5,4 +5,6 @@
  */
 export const KEYS_LENGTH = 96;
 export const SIGNATURE_LENGTH = 192;
-export const KEYS_BATCH_SIZE = 1100;
+// Same as the curated registry default, since KEYS_FETCH_BATCH_SIZE sets both. CSM needs ~11.6K gas
+// per key, so it fits ~1400 keys under the 2^24 eth_call cap that Nethermind and Besu apply since Glamsterdam.
+export const KEYS_BATCH_SIZE = 500;
