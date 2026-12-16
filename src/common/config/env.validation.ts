@@ -219,8 +219,8 @@ export class EnvironmentVariables {
   @IsOptional()
   @IsInt()
   @IsPositive()
-  @Transform(toNumber({ defaultValue: 1100 }))
-  KEYS_FETCH_BATCH_SIZE = 1100;
+  @Transform(toNumber({ defaultValue: 500 }))
+  KEYS_FETCH_BATCH_SIZE = 500;
 
   @IsOptional()
   @IsPositive()

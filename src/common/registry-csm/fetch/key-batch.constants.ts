@@ -5,4 +5,5 @@
  */
 export const KEYS_LENGTH = 96;
 export const SIGNATURE_LENGTH = 192;
-export const KEYS_BATCH_SIZE = 1100;
+// A batch is read in one eth_call. EIP-7825 caps a call at 2^24 gas, so large batches fail.
+export const KEYS_BATCH_SIZE = 500;

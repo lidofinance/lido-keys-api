@@ -657,11 +657,11 @@ describe('Environment validation', () => {
 
   describe('KEYS_FETCH_BATCH_SIZE', () => {
     it('should set default value if KEYS_FETCH_BATCH_SIZE is missing', () => {
-      expect(runValidation({ ...required_configs }).KEYS_FETCH_BATCH_SIZE).toBe(1100);
+      expect(runValidation({ ...required_configs }).KEYS_FETCH_BATCH_SIZE).toBe(500);
     });
 
     it('should set default value if KEYS_FETCH_BATCH_SIZE is empty', () => {
-      expect(runValidation({ ...required_configs, KEYS_FETCH_BATCH_SIZE: '' }).KEYS_FETCH_BATCH_SIZE).toBe(1100);
+      expect(runValidation({ ...required_configs, KEYS_FETCH_BATCH_SIZE: '' }).KEYS_FETCH_BATCH_SIZE).toBe(500);
     });
 
     it('should parse valid number string', () => {
