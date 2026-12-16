@@ -5,4 +5,6 @@
  */
 export const KEYS_LENGTH = 96;
 export const SIGNATURE_LENGTH = 192;
-export const KEYS_BATCH_SIZE = 1100;
+// One batch is one eth_call. Since Glamsterdam, Nethermind and Besu cap eth_call at the EIP-7825
+// limit of 2^24 gas. getSigningKeys needs ~11.2M gas for 500 keys.
+export const KEYS_BATCH_SIZE = 500;
