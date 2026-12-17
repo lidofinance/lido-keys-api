@@ -161,7 +161,7 @@ export abstract class AbstractRegistryService {
       }
 
       if (operatorKeysCount === 0) {
-        this.logger.log('No keys fetched', logMeta);
+        this.logger.debug?.('No keys fetched', logMeta);
       }
     }
 
