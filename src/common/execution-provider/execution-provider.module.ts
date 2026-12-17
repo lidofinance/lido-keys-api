@@ -27,6 +27,9 @@ import { APP_NAME, APP_VERSION } from '../../app/app.constants';
             batchAggregationWaitMs: configService.get('PROVIDER_BATCH_AGGREGATION_WAIT_MS'),
           },
           logRetries: true,
+          // the library logs two info lines per successful RPC call by default, which floods the logs
+          // during a module update; retries and errors are still logged
+          logSuccessfulAttempts: false,
           fetchMiddlewares: [
             async (next) => {
               const endTimer = prometheusService.elRpcRequestDuration.startTimer();
