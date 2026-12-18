@@ -39,7 +39,10 @@ export class StakingRouterFetchService {
 
     const modules = await contract.getStakingModules({ blockTag } as any);
 
-    this.logger.log('Fetched staking modules', { stakingModules: modules.length, log: modules });
+    this.logger.log('Fetched staking modules', {
+      stakingModules: modules.length,
+      modules: modules.map(({ stakingModuleAddress, name }) => ({ stakingModuleAddress, name })),
+    });
 
     const stakingModuleTypeSet = new Set(Object.values(STAKING_MODULE_TYPE));
 

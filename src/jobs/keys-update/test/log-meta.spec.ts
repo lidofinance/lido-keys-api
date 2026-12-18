@@ -47,7 +47,9 @@ describe('KeysUpdateService update: logged execution layer meta', () => {
 
     expect(await module.get(KeysUpdateService).update()).toBeUndefined();
 
-    const [, payload] = log.mock.calls.find(([message]) => message === 'Same blockHash, updating is not required');
+    const [, payload] = log.mock.calls.find(
+      ([message]) => message === 'Fetched current execution meta and meta from database',
+    );
     expect(Object.getOwnPropertyNames(payload.prevElMeta)).toEqual([
       'blockNumber',
       'blockHash',

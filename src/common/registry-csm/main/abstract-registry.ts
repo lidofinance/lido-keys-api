@@ -146,22 +146,24 @@ export abstract class AbstractRegistryService {
       totalKeysAmount += operatorKeysCount;
 
       const logMeta = {
+        stakingModuleAddress: moduleAddress,
         operatorIndex,
+        // keys from fromIndex to toIndex are re-fetched; toIndex is all the operator keys
         fromIndex,
         toIndex,
-        operatorKeys: operatorKeysCount,
-        fetchedKeys: result.length,
-        stakingModuleAddress: moduleAddress,
+        fetchedKeys: operatorKeysCount,
+        // false: the operator is new or changed, its keys are re-fetched from 0
+        isSameOperator,
       };
 
       if (operatorKeysCount > 0) {
-        this.logger.log('Keys fetched', logMeta);
+        this.logger.debug?.('Keys fetched', logMeta);
         await this.saveKeys(operatorKeys);
-        this.logger.log('Keys saved', { operatorIndex, stakingModuleAddress: moduleAddress });
+        this.logger.log('Keys saved', logMeta);
       }
 
       if (operatorKeysCount === 0) {
-        this.logger.log('No keys fetched', logMeta);
+        this.logger.debug?.('No keys fetched', logMeta);
       }
     }
 
