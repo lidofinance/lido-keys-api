@@ -71,7 +71,8 @@ export class KeysController {
           jsonStream.end();
         } catch (streamError) {
           // Handle the error during streaming.
-          this.logger.log('keys streaming error', streamError);
+          this.logger.error('keys streaming error');
+          this.logger.error(streamError);
           setNoStoreIfUnsent(reply);
           // destroy method closes the stream without ']' and corrupt the result
           // https://github.com/dominictarr/through/blob/master/index.js#L78

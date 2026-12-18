@@ -148,12 +148,12 @@ export class KeysUpdateService {
 
     // handle the situation when the node has fallen behind the service state
     if (prevElMeta && prevElMeta?.blockNumber > currElMeta.number) {
-      this.logger.warn('Previous data is newer than current data', plainMeta(prevElMeta));
+      this.logger.warn('Previous data is newer than current data');
       return;
     }
 
     if (prevElMeta?.blockHash && prevElMeta.blockHash === currElMeta.hash) {
-      this.logger.log('Same blockHash, updating is not required', { prevElMeta: plainMeta(prevElMeta), currElMeta });
+      this.logger.log('Same blockHash, updating is not required');
       return;
     }
 
