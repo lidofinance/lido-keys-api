@@ -4,6 +4,9 @@ run-name: Build and push lido-keys-api:staging to staging
 
 # Builds the mutable `staging` image tag through the shared reusable build workflow, the same
 # way ci-dev-k8s.yml builds `dev`.
+#
+# This runs alongside ci-staging.yml and does not replace it: both delivery paths are active
+# until the cutover.
 on:
   workflow_dispatch:
   push:

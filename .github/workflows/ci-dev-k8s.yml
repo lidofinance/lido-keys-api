@@ -4,6 +4,9 @@ run-name: Build and push lido-keys-api:dev to dev
 
 # Builds the mutable `dev` image tag through the shared reusable build workflow, so action
 # pins, buildx setup and cache behaviour are maintained in one place.
+#
+# This runs alongside ci-dev.yml and does not replace it: both delivery paths are active
+# until the cutover.
 on:
   workflow_dispatch:
   push:
